@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Form for Anne's Kisses 💋</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f2a7b0;
+    --deep-rose: #c0435a;
+    --wine: #7a1f35;
+    --cream: #fdf6f0;
+    --gold: #c9a96e;
+    --soft-pink: #fce8ec;
+    --text: #3a1520;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    bottom: -60px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header .stamp {
+    display: inline-block;
+    border: 2px solid var(--blush);
+    color: var(--deep-rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--wine);
+    margin-bottom: 12px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--deep-rose);
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--blush);
+    letter-spacing: 0.02em;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blush));
+  }
+
+  .divider::after {
+    background: linear-gradient(to left, transparent, var(--blush));
+  }
+
+  .divider span { font-size: 1.2rem; }
+
+  .card {
+    background: white;
+    border: 1px solid rgba(242, 167, 176, 0.35);
+    border-radius: 2px;
+    padding: 48px 44px;
+    box-shadow: 0 8px 48px rgba(192, 67, 90, 0.07), 0 2px 8px rgba(192, 67, 90, 0.05);
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '💋';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 8rem;
+    opacity: 0.04;
+    transform: rotate(-15deg);
+    pointer-events: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .field { margin-bottom: 28px; }
+
+  label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    margin-bottom: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid rgba(192, 67, 90, 0.25);
+    padding: 10px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    background: transparent;
+    outline: none;
+    transition: border-color 0.3s;
+    border-radius: 0;
+    appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--deep-rose);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(192, 67, 90, 0.3);
+    font-style: italic;
+  }
+
+  textarea {
+    resize: none;
+    height: 90px;
+    line-height: 1.6;
+  }
+
+  select {
+    cursor: pointer;
+    color: var(--text);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c0435a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 24px;
+  }
+
+  .kiss-number-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 6px;
+    width: fit-content;
+    border: 1.5px solid rgba(192, 67, 90, 0.25);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .kiss-number-wrap:focus-within { border-color: var(--deep-rose); }
+
+  .kiss-spin-btn {
+    background: var(--soft-pink);
+    border: none;
+    color: var(--deep-rose);
+    font-size: 1.2rem;
+    width: 40px;
+    height: 44px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .kiss-spin-btn:hover { background: var(--blush); color: white; }
+  .kiss-spin-btn:active { background: var(--deep-rose); color: white; }
+
+  input#kissCount {
+    width: 72px;
+    border: none;
+    border-left: 1px solid rgba(192, 67, 90, 0.15);
+    border-right: 1px solid rgba(192, 67, 90, 0.15);
+    border-bottom: none;
+    padding: 10px 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    text-align: center;
+    color: var(--wine);
+    background: transparent;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  input#kissCount::-webkit-inner-spin-button,
+  input#kissCount::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  .kiss-emoji-hint {
+    margin-left: 14px;
+    font-size: 1rem;
+    color: var(--blush);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    transition: opacity 0.3s;
+  }
+
+  .urgency-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--blush);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    border: none;
+    border-bottom: none;
+    padding: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--blush), var(--deep-rose));
+    border-radius: 2px;
+    margin-top: 14px;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--deep-rose);
+    box-shadow: 0 2px 8px rgba(192, 67, 90, 0.4);
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--wine);
+    color: var(--cream);
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+    border-radius: 1px;
+  }
+
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08) 100%);
+  }
+
+  .submit-btn:hover {
+    background: var(--deep-rose);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(192, 67, 90, 0.3);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  .success {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .success .big-kiss {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 20px;
+    animation: heartbeat 1.2s ease infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.12); }
+    60% { transform: scale(1.06); }
+  }
+
+  .success h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--wine);
+    margin-bottom: 10px;
+  }
+
+  .success p {
+    color: var(--blush);
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+  }
+
+  .success-details {
+    background: var(--soft-pink);
+    border-left: 3px solid var(--blush);
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .reset-btn {
+    background: none;
+    border: 1.5px solid var(--blush);
+    color: var(--deep-rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 1px;
+  }
+
+  .reset-btn:hover { background: var(--soft-pink); }
+
+  .log-section {
+    margin-top: 48px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .log-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .log-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--wine);
+    font-style: italic;
+  }
+
+  .log-count {
+    background: var(--soft-pink);
+    color: var(--deep-rose);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .log-empty {
+    font-style: italic;
+    color: var(--blush);
+    font-size: 1rem;
+    padding: 20px 0;
+    text-align: center;
+  }
+
+  .log-item {
+    border-bottom: 1px solid rgba(242, 167, 176, 0.2);
+    padding: 16px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: start;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .log-name { font-weight: 400; font-size: 1rem; color: var(--text); }
+  .log-meta { font-size: 0.85rem; color: var(--blush); font-style: italic; margin-top: 2px; }
+  .log-kisses { font-size: 1.1rem; text-align: right; }
+
+  .status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 20px;
+  }
+
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-approved { background: #d4edda; color: #155724; }
+  .status-review { background: #d1ecf1; color: #0c5460; }
+
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    font-size: 0.8rem;
+    color: rgba(192, 67, 90, 0.35);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    animation: fadeIn 1s 1s ease both;
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 32px 24px; }
+    h1 { font-size: 2.2rem; }
+  }
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="container">
+  <header class="header">
+    <div class="stamp">Official Portal</div>
+    <h1>Request Form for<br><em>Anne's Kisses</em></h1>
+    <p class="subtitle">All applications reviewed with great tenderness</p>
+  </header>
+
+  <div class="divider"><span>💋</span></div>
+
+  <div class="card" id="formCard">
+    <div id="kissForm">
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" id="name" placeholder="Who's asking…">
+      </div>
+
+      <div class="field">
+        <label>Reason for request</label>
+        <textarea id="reason" placeholder="Please state your case with as much charm as possible…"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="kissCount">Kisses requested</label>
+        <div style="display:flex;align-items:center">
+          <div class="kiss-number-wrap">
+            <button type="button" class="kiss-spin-btn" id="kissDown">−</button>
+            <input type="number" id="kissCount" name="kissCount" value="1" min="1" max="9999">
+            <button type="button" class="kiss-spin-btn" id="kissUp">+</button>
+          </div>
+          <span class="kiss-emoji-hint" id="kissHint">💋</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Occasion</label>
+        <select id="occasion">
+          <option value="">Select an occasion…</option>
+          <option>Because I am cute</option>
+          <option>Emotional support required</option>
+          <option>I've been very good lately</option>
+          <option>I missed you so so so much</option>
+          <option>Special occasion</option>
+          <option>Pure greed</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Urgency level</label>
+        <input type="range" id="urgency" min="1" max="5" value="3">
+        <div class="urgency-labels">
+          <span>Whenever you like</span>
+          <span>Right this second</span>
+        </div>
+      </div>
+
+      <button type="button" id="submitBtn" class="submit-btn">Submit My Request 💋</button>
+    </div>
+
+    <div class="success" id="successMsg">
+      <span class="big-kiss">💋</span>
+      <h2>Request Received!</h2>
+      <p>Your application has been filed with the utmost care.</p>
+      <div class="success-details" id="successDetails"></div>
+      <button class="reset-btn" onclick="resetForm()">Submit Another Request</button>
+    </div>
+  </div>
+
+  <div class="log-section">
+    <div class="log-header">
+      <span class="log-title">Recent Requests</span>
+      <span class="log-count" id="logCount">0 pending</span>
+    </div>
+    <div id="logList">
+      <p class="log-empty">No requests yet — be the first to ask! 🌹</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Est. in love &nbsp;·&nbsp; All kisses subject to availability &nbsp;·&nbsp; No request too small 💕</p>
+  </footer>
+</div>
+
+<script>
+  // EmailJS init (v4 syntax)
+  try { emailjs.init({ publicKey: 'v1E7g3bu-QnjbureU' }); } catch(e) { console.error('EmailJS init failed:', e); }
+
+  // Kiss count spinner
+  const kissInput = document.getElementById('kissCount');
+  const kissHint = document.getElementById('kissHint');
+
+  function updateHint(val) {
+    val = Math.max(1, parseInt(val) || 1);
+    if (val === 1) kissHint.textContent = '💋';
+    else if (val <= 3) kissHint.textContent = '💋'.repeat(val);
+    else if (val <= 10) kissHint.textContent = '💋'.repeat(3) + ' ×' + val;
+    else kissHint.textContent = '💋 ×' + val;
+  }
+
+  document.getElementById('kissDown').addEventListener('click', () => {
+    const v = Math.max(1, (parseInt(kissInput.value) || 1) - 1);
+    kissInput.value = v; updateHint(v);
+  });
+
+  document.getElementById('kissUp').addEventListener('click', () => {
+    const v = Math.min(9999, (parseInt(kissInput.value) || 1) + 1);
+    kissInput.value = v; updateHint(v);
+  });
+
+  kissInput.addEventListener('input', () => updateHint(kissInput.value));
+
+  // Floating hearts
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['💋', '❤️', '🌹', '💕', '💗', '✨', '🫦'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (8 + Math.random() * 14) + 's';
+    h.style.animationDelay = (Math.random() * 16) + 's';
+    h.style.fontSize = (0.7 + Math.random() * 1.2) + 'rem';
+    heartsBg.appendChild(h);
+  }
+
+  // In-memory requests (replaces localStorage — not available in this environment)
+  let requests = [];
+
+  const statuses = ['status-pending', 'status-review', 'status-approved'];
+  const statusLabels = ['Pending', 'Under Review', 'Approved 💋'];
+  // Assign a stable random status per request index so it doesn't re-randomise on each render
+  const requestStatuses = [];
+
+  function renderLog() {
+    const list = document.getElementById('logList');
+    const count = document.getElementById('logCount');
+    count.textContent = requests.length + (requests.length === 1 ? ' request' : ' requests');
+
+    if (requests.length === 0) {
+      list.innerHTML = '<p class="log-empty">No requests yet — be the first to ask! 🌹</p>';
+      return;
+    }
+
+    list.innerHTML = requests.slice().reverse().map((r, i) => {
+      const si = requestStatuses[requests.length - 1 - i] ?? 0;
+      return `
+        <div class="log-item">
+          <div>
+            <div class="log-name">${escapeHtml(r.name)}</div>
+            <div class="log-meta">${escapeHtml(r.occasion || 'No occasion specified')} · ${r.time}</div>
+          </div>
+          <div>
+            <div class="log-kisses">${escapeHtml(r.count)}</div>
+            <div style="text-align:right;margin-top:4px"><span class="status-badge ${statuses[si]}">${statusLabels[si]}</span></div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  const urgencyMap = ['', 'No rush at all', 'Fairly patient', 'Reasonably urgent', 'Quite urgent', 'IMMEDIATELY PLEASE'];
+
+  document.getElementById('submitBtn').addEventListener('click', async function(e) {
+
+    var name = (document.getElementById('name').value || '').trim();
+    var reason = (document.getElementById('reason').value || '').trim();
+    var rawCount = parseInt(document.getElementById('kissCount').value) || 1;
+    var count = rawCount + (rawCount === 1 ? ' kiss' : ' kisses');
+    var occasion = document.getElementById('occasion').value || 'Unspecified';
+    var urgency = parseInt(document.getElementById('urgency').value) || 3;
+    var urgencyText = ['','No rush at all','Fairly patient','Reasonably urgent','Quite urgent','IMMEDIATELY PLEASE'][urgency];
+    var now = new Date();
+    var time = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
+
+    // Disable button and show sending state
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending… 💌';
+    btn.style.opacity = '0.7';
+
+    // Send email first, before showing success
+    var emailSent = false;
+    try {
+      if (typeof emailjs !== 'undefined' && emailjs.send) {
+        await emailjs.send('service_q6y4ap1', 'template_kez3l7f', {
+          from_name: name || 'Anonymous',
+          kiss_count: count,
+          occasion: occasion,
+          urgency: urgencyText,
+          message: reason || '(no reason given)'
+        });
+        emailSent = true;
+      }
+    } catch(err) {
+      console.error('EmailJS send failed:', err);
+    }
+
+    // Re-enable button
+    btn.disabled = false;
+    btn.textContent = 'Submit My Request 💋';
+    btn.style.opacity = '';
+
+    requestStatuses.push(Math.floor(Math.random() * 3));
+    requests.push({ name: name, reason: reason, count: count, occasion: occasion, urgency: urgency, time: time });
+
+    document.getElementById('successDetails').innerHTML =
+      '<strong>' + escapeHtml(name || 'Anonymous') + '</strong> has requested <em>' + escapeHtml(count) + '</em>.<br>'
+      + 'Occasion: ' + escapeHtml(occasion) + '<br>'
+      + 'Urgency: ' + urgencyText + '<br>'
+      + 'Reason on file: <em>&ldquo;' + escapeHtml(reason || 'none given') + '&rdquo;</em>'
+      + (emailSent
+          ? '<br><span style="color:var(--deep-rose);font-size:0.85rem;">✓ Anne has been notified 💌</span>'
+          : '<br><span style="color:#999;font-size:0.85rem;">⚠ Notification could not be sent — request still logged.</span>');
+
+    document.getElementById('kissForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    renderLog();
+
+    for (var i = 0; i < 8; i++) {
+      (function(idx) {
+        setTimeout(function() {
+          var h = document.createElement('div');
+          h.style.cssText = 'position:fixed;left:' + (30+Math.random()*40) + '%;bottom:' + (20+Math.random()*30) + '%;font-size:' + (1.5+Math.random()) + 'rem;pointer-events:none;z-index:99;animation:floatUp 1.8s ease forwards;';
+          h.textContent = ['\u{1F48B}','\u2764\uFE0F','\u{1F495}','\u2728'][Math.floor(Math.random()*4)];
+          document.body.appendChild(h);
+          setTimeout(function(){ h.remove(); }, 2000);
+        }, idx * 120);
+      })(i);
+    }
+
+  });
+
+  function resetForm() {
+    document.getElementById('name').value = '';
+    document.getElementById('reason').value = '';
+    document.getElementById('kissCount').value = 1;
+    document.getElementById('occasion').value = '';
+    document.getElementById('urgency').value = 3;
+    document.getElementById('kissForm').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+    updateHint(1);
+  }
+
+  renderLog();
+</script>
+</body>
+</html>
